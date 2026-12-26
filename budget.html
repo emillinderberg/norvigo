@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Budget mot exit</title>
+<meta name="claude:search" content="Justerbar budgetkalkyl med resultat per produktområde i sju år för ett digitalt vårdbolag med hemtest och abonnemang inom testosteron, vikt, hår och potens. Man drar i reglage för priser, annonskostnad, uppsägningar och bemanning och ser bolagsvärde, kassabehov och resultaträkning räknas om mot ett försäljningsmål. Startup-budget, finansiell modell, scenarioverktyg.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f1f3f5);--mut:light-dark(#55606b,#a9b3bd);--line:light-dark(#d9dee3,#2d353d);--soft:light-dark(#f3f5f6,#191f25);--key:#ffd84a;--slate:light-dark(#8995a1,#66727e);--bad:light-dark(#b3261e,#ff8a80);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#7a5cd0,#8f76e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.soft{background:var(--soft)}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}p{margin:0 0 12px;max-width:70ch}.mut,small{color:var(--mut)}small{font-size:14px}
+a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:700}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{padding-block:16px;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.slab{background:var(--key);color:#101418;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.slab p{margin:0}.big{font-size:clamp(52px,8vw,88px);line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.slab select{background:#fff;color:#101418;border-color:#101418}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mut);font:500 13px Manrope,sans-serif}svg .v{fill:var(--ink);font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;margin-top:32px}
+.keys b{display:block;font-size:28px;line-height:1.2;font-weight:800;white-space:nowrap}
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px)}
+#bar>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:2px 28px;align-items:baseline}#bar b{font-size:18px;white-space:nowrap}#bar span{font-size:14px}
+.cols{columns:320px;column-gap:48px;margin-top:24px}.cols>div{break-inside:avoid;padding-bottom:32px}
+.lev{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.lev label{font-weight:700;line-height:1.3}.lev .n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+input[type=number],input[type=text]{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px}
+.lev input[type=number]{width:92px;text-align:right;color:var(--ink)}.lev input[type=range],.lev small{grid-column:1/-1}
+input[type=range]{width:100%;height:28px;accent-color:var(--ink);margin:0;cursor:pointer}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:15px}
+th{font-weight:700}.name{text-align:left;position:sticky;left:0;background:var(--bg);white-space:normal;min-width:130px}.soft .name{background:var(--soft)}
+td input[type=number]{width:78px;text-align:right}tr.sum td{font-weight:800;border-bottom:2px solid var(--ink)}.neg{color:var(--bad)}td.x,th.x{background:var(--soft)}
+.txt td,.txt th{text-align:left;white-space:normal;vertical-align:top}
+details{border-top:1px solid var(--line);margin-top:28px}summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:700}summary::before{content:"+";width:24px;font-size:22px}details[open]>summary::before{content:"–"}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0 12px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 56px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:20px;padding:0;list-style:none}.steps li{border-top:4px solid var(--ink);padding-top:12px}.steps b{display:block;font-size:22px;line-height:1.25;margin-bottom:6px}.steps p{font-size:15px}.steps>div{border-top:4px solid var(--ink);padding-top:12px}
+.torn{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,2fr) minmax(130px,1.2fr);gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tr{position:relative;height:22px}.tr i{position:absolute;top:0;bottom:0;border-radius:4px}.tr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.rule{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px}.rule p{margin:0 0 8px}
+tr.nu td{font-weight:800}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.45;z-index:9;white-space:pre-line;max-width:260px}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero,.rule{grid-template-columns:minmax(0,1fr)}.torn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.torn .tr{grid-column:1/-1;grid-row:2}table{font-size:14px}.txt.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:800}.keys{grid-template-columns:1fr 1fr}.keys b{font-size:23px}}
+</style></head><body>
+<header class="band top"><div class="row" style="justify-content:space-between">
+<div class="row" id="scen"></div>
+<div class="row"><button id="undo" type="button">Ångra</button><button id="csv" type="button" hidden>Ladda ner som CSV</button></div></div></header>
+
+<section class="band"><div class="hero">
+<div><h1 id="finding"></h1><p class="mut" style="margin-top:12px">Beräknat bolagsvärde vid slutet av varje år, miljoner kronor. Linjen är målet.</p><svg id="cVal" height="320" role="img" aria-label="Bolagsvärde per år mot målet"></svg></div>
+<div class="slab"><div><p><label for="exitAr">Säljer i slutet av</label> <select id="exitAr"></select></p></div>
+<div><div class="big" id="big"></div><p id="bigsub" style="font-weight:700;margin-top:8px"></p></div>
+<p id="payout"></p></div></div>
+<div class="keys" id="keys"></div>
+<p class="mut" style="margin-top:28px"><small>Utgår från att marknaden är Sverige och att 100M är svenska kronor. Alla reglage börjar på mina uppskattningar. Där det finns ett känt marknadspris står det under reglaget. Fasta priser utan inflation.</small></p></section>
+
+<div id="bar"><div aria-live="polite" id="barin"></div></div>
+
+<section class="band"><div><h2>Dra i det som avgör affären</h2><p class="mut">Allt räknas om direkt. Raden högst upp följer med så att du ser effekten.</p>
+<div class="cols" id="levers"></div>
+<h3 style="margin-top:8px">Marknadsbudget, tusen kronor per månad</h3><div class="scroll"><table id="tMkt"></table></div>
+<h3 style="margin-top:36px">Potens som merförsäljning</h3><p class="mut">Den som testat sig men inte får testosteronbehandling erbjuds en läkarbedömning av potensproblem. Ni har redan betalat för att nå honom, så inga extra annonser räknas in. Intäkten är bedömningen och en årlig förnyelse. Läkemedlet betalar han till apoteket.</p><div class="scroll"><table id="pot"></table></div>
+<h3 style="margin-top:36px">Läkaren är VD år 1</h3><p class="mut" id="vdT"></p><div class="scroll"><table id="vd"></table></div>
+<details><summary>Kostnader, läkartid och kundflöde i detalj</summary><div class="cols" id="levers2"></div></details>
+<details><summary>Bemanning, löner och fasta kostnader</summary><p class="mut">Heltidstjänster per år. Läkare och sjuksköterskor läggs till automatiskt efter antal patienter. Starten är slimmad: år 1 finns bara marknad på halvtid. Läkaren är VD det året. Raden VD-lön anger hur stor del av en heltidslön som betalas för VD-arbetet, utöver läkartiden.</p><div class="scroll"><table id="tFte"></table></div><h3 style="margin-top:24px">System och administration, tusen kronor per månad</h3><div class="scroll"><table id="tFix"></table></div><div class="cols" id="levers3"></div></details>
+<details><summary>Spara och jämför egna scenarier</summary><div class="row" style="padding-bottom:8px"><input type="text" id="sname" maxlength="50" placeholder="Namn på scenariot" aria-label="Namn på scenariot"><button type="button" id="save">Spara</button><small id="smsg" role="status"></small></div><div id="saved"></div></details>
+</div></section>
+
+<section class="band"><div><h2>Knappen får inte kosta 99 euro</h2><p>Med ett kundpris på 695 kr förlorar ni då pengar på varje test redan före annonserna. Köpt i volym bör hela testet kosta omkring 500 kr med knapp eller 340 kr med stick i fingret. Det är uppskattningar tills ni har en offert.</p>
+<div class="scroll"><table id="tk"></table></div>
+<h3 style="margin-top:36px">Här kan ni köpa</h3>
+<table class="txt stack"><thead><tr><th>Vad</th><th>Var</th><th>Pris</th></tr></thead><tbody>
+<tr><td>Knappen Tasso+</td><td>Direkt från <a href="https://www.tassoinc.com/eu/tasso-plus">Tasso</a>, eller färdigpackad med rör från <a href="https://probatix.com/en/tasso-testkits/">Probatix</a> i Berlin. CE-märkt, minst 100 stycken.</td><td>Offert. Styckpris i butik är <a href="https://allergyshop.co.uk/product/tasso-blood-collection-device/">26</a> till <a href="https://www.epicgenetics.co.uk/product-page/tasso-blood-collection-device">30 pund</a>, cirka 350 till 400 kr. Volympris uppskattat till 150 till 250 kr.</td></tr>
+<tr><td>Knappen TAP Micro Select</td><td><a href="https://humansnexus.com/microsampling-devices/yourbio-tap-microselect">Humans Nexus</a>, ensam importör i EU. CE-märkt, <a href="https://humansnexus.com/pricing">ingen minsta order</a>.</td><td>Pris efter registrering. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12345872/">Listpris 20 dollar</a>, cirka 210 kr. En amerikansk låda med 60 kostade <a href="https://www.fishersci.com/shop/products/tap-microselect-pain-free-blood-collection-device/21010299">13 dollar styck</a>, cirka 140 kr, men den artikeln har utgått.</td></tr>
+<tr><td>Allt i ett: kit, frakt, labb och svar</td><td><a href="https://probatix.com/en/white-label-testkits/">Probatix</a> under ert varumärke, levererar till Sverige.</td><td>Offert. Katalogen Capterra anger <a href="https://www.capterra.com/p/10050646/Probatix-Diagnostics-as-a-Service/">från 25 euro per labbtest</a>, cirka 280 kr. Det framgår inte om knappen ingår.</td></tr>
+<tr><td>Stick i fingret, som jämförelse</td><td><a href="https://homediq.nl/en/products/testosterone-test">Homed-IQ</a> och <a href="https://probatix.de/en/products/testosterone-test">Probatix</a> säljer hela testet till konsument.</td><td>45 och 47,50 euro, cirka 505 och 535 kr med analys. Då är deras egen kostnad troligen lägre.</td></tr>
+<tr><td>Bara analysen</td><td><a href="https://folkhalsaochsjukvard.rjl.se/dokument/evo/13c06f9e-beaa-431e-8f33-ba317743a256?pageId=20628&amp;blockId=27646">Region Jönköping</a>, prislista 2026 för externa kunder.</td><td>190 kr för testosteron. Fråga om de tar emot små rör från hemprovtagning.</td></tr>
+</tbody></table><p class="mut" style="margin-top:12px"><small>Omräknat med Riksbankens kurser 23 december 2026: euro 11,22, dollar 10,51 och pund 13,41 kr.</small></p></div></section>
+
+<section class="band soft"><div><h2 id="sensH"></h2><p class="mut">Staplarna visar bolagsvärdet om en sak ändras 20 % åt vardera hållet och allt annat ligger kvar. Till höger står nivån där värdet blir exakt målet.</p><div id="torn"></div></div></section>
+
+<section class="band"><div><h2>Resan till försäljningen</h2><ol class="steps" id="steps"></ol></div></section>
+
+<section class="band soft"><div class="two"><div><h2>Var pengarna kommer ifrån</h2><p class="mut">Omsättning per år, miljoner kronor</p><div class="lg" id="lg"></div><svg id="cRev" height="300" role="img" aria-label="Omsättning per produkt och år"></svg></div>
+<div><h2>Kassan innan det vänder</h2><p class="mut">Kassa per månad utan kapitaltillskott, miljoner kronor</p><div class="lg" style="visibility:hidden" aria-hidden="true">.</div><svg id="cCash" height="300" role="img" aria-label="Kassa per månad"></svg></div></div>
+<div><h2 style="margin-top:48px">Resultaträkning</h2><p class="mut">Miljoner kronor om inget annat anges</p><div class="scroll"><table id="pl"></table></div></div></section>
+
+<section class="band"><div><h2 id="areaH"></h2><p class="mut">Bidraget är det som blir kvar när området betalat sina prover, annonser, läkartimmar och patientstöd. Det ska räcka till ledning, teknik och system, som delas av alla. Kombination bär sin andel av tester, startavgifter och annonser.</p>
+<div class="row" id="areaY" role="group" aria-label="Välj år" style="margin:16px 0"></div>
+<div class="scroll"><table id="area"></table></div>
+<h3 style="margin-top:36px">Bidrag per område och år, miljoner kronor</h3><div class="scroll"><table id="areaT"></table></div></div></section>
+
+<section class="band soft"><div><h2>Var den vanliga vården inte räcker till</h2><p>Vikt och hår passar bäst med att ta hand om det som inte ingår i den skattefinansierade vården. Testosteronbehandling finns redan där för män med konstaterad brist. Där säljer ni i stället ett snabbt svar och uppföljning.</p>
+<div class="steps">
+<div><h3>Vikt</h3><p>TLV sade <a href="https://www.tlv.se/press/nyheter/arkiv/2026-02-23-tlv-subventionerar-inte-lakemedlet-wegovy-for-behandling-av-obesitas.html">nej till subvention av Wegovy</a> vid obesitas i februari 2026. Patienten betalar själv.</p><p><b style="font-size:inherit;display:inline">Bevaka:</b> <a href="https://www.velora.se/nyheter/mounjaro-hogkostnadsskydd">ansökan för Mounjaro</a> prövas nu. Ett ja sänker patientens kostnad, men kan också göra den vanliga vården till en konkurrent.</p></div>
+<div><h3>Hår</h3><p>1177 hänvisar vid ärftligt håravfall till <a href="https://www.1177.se/haravfall">receptfri minoxidil från apoteket</a>. En läkarkontakt med uppföljning är därför något ni kan ta betalt för.</p><p><b style="font-size:inherit;display:inline">Bevaka:</b> billigt receptfritt alternativ. Jag har inte bekräftat om er medicin kan subventioneras.</p></div>
+<div><h3>Testosteron</h3><p>Vården utreder vid symtom, men ålder i sig är inget skäl till prov enligt Elisabets slides. Där finns luckan.</p><p><b style="font-size:inherit;display:inline">Bevaka:</b> den som får diagnosen kan gå vidare i vanlig vård. Rewell uppger att <a href="https://rewell.se/page/testosteronbrist/">medicinen omfattas av högkostnadsskyddet</a>.</p></div>
+<div><h3>Potens</h3><p>Hjälpen finns på vårdcentralen, men i en <a href="https://tidsskriftet.no/2001/01/klinikk-og-forskning/erektil-dysfunksjon-hos-norske-menn-over-40-ar">äldre norsk studie</a> hade 8 % av männen 40 till 49 år och 21 % av dem 50 till 59 måttliga eller svåra besvär. Bara 6 % av de drabbade fick behandling. Ni säljer en enkel och diskret väg dit.</p><p><b style="font-size:inherit;display:inline">Bevaka:</b> priset. Vården Online listar <a href="https://www.varden.se/behandling/61367-receptonline/28108-potensproblem">199 kr</a> och <a href="https://www.varden.se/behandling/62896-viv-iq/29610-erektionsbesvar">599 kr</a> hos två vårdgivare.</p></div>
+</div></div></section>
+
+<section class="band"><div><h2>En ny abonnent måste betala tillbaka sin annonskostnad</h2><p class="mut">Kostnaden är efter att marginalen på hemtest, utredning och startavgift räknats av. Värdet är det abonnenten ger under hela sin tid efter läkartid, prover och patientstöd.</p><div class="scroll"><table id="unit"></table></div></div></section>
+
+<section class="band soft"><div><h2>Vad köpare har betalat för liknande bolag</h2>
+<p>Bolag som växer snabbt har värderats runt två gånger omsättningen. Mindre lönsamma bolag i Norden värderas på vinsten, och då krävs ungefär 13 till 20 miljoner i årlig vinst (EBITDA) för 100 miljoner. Grundplanen använder snittet av de två metoderna.</p>
+<table class="txt stack"><thead><tr><th>Affär</th><th>Pris</th><th>Vad det säger om er</th></tr></thead><tbody>
+<tr><td><a href="https://www.fiercehealthcare.com/digital-health/hims-hers-eyes-international-growth-115b-eucalyptus-acquisition">Eucalyptus till Hims &amp; Hers, avtal 2026</a></td><td>Upp till 1 150 MUSD, högst 2,6 gånger årstakten i omsättning (över 450 MUSD)</td><td>Köptes trots förlust. Bara omkring 240 MUSD kontant vid tillträdet, resten senare eller mot mål.</td></tr>
+<tr><td><a href="https://www.axios.com/2025/09/03/remedy-meds-thirty-madison-acquire">Thirty Madison till Remedy Meds, avtal 2025</a></td><td>Över 500 MUSD, cirka 2,2 gånger prognosen för årets omsättning (225 MUSD)</td><td>Bland annat hår och vikt i samma bolag, alltså er modell. Betalades med aktier, inte kontanter.</td></tr>
+<tr><td><a href="https://www.sec.gov/Archives/edgar/data/1773751/000177375125000354/hims-20250930.htm">ZAVA till Hims &amp; Hers, 2025</a></td><td>142 MEUR kontant plus upp till 100 MEUR i tilläggsköpeskilling</td><td>59 % av maxpriset vid tillträdet. Reglaget för kontant andel börjar därför på 60 %. Omsättningen hittade jag inte.</td></tr>
+<tr><td><a href="https://24879428.fs1.hubspotusercontent-eu1.net/hubfs/24879428/h2-2025%20monitors/Nordic%20M&A%20Monitor%20March%202026.pdf">Mindre nordiska affärer, andra halvåret 2025</a></td><td>7,8 gånger EBITDA i snitt inom vård och läkemedel</td><td>Storlek spelar roll: omkring 5 gånger när EBITDA är 1 till 2 MEUR, oavsett bransch.</td></tr>
+<tr><td><a href="https://www.allabolag.se/foretag/yazen-health-ab/malm%C3%B6/h%C3%A4lsotj%C3%A4nster/2KI0QYYI63IHB">Yazen</a>, ingen försäljning</td><td>Tog in <a href="https://borsvarlden.com/artiklar/yazen-tar-in-500-miljoner-kronor-i-kapitalrunda-ledd-av-verdane">cirka 500 Mkr i oktober 2026</a>, värderingen är inte offentlig</td><td>Omsatte 364 Mkr 2025 med 70 Mkr i förlust före avskrivningar. Viktmarknaden är stor men dyr att vinna.</td></tr>
+</tbody></table></div></section>
+
+<section class="band"><div><h2>Regler som ändrar köpresan</h2><p>Provtagning hemma går att bygga på, men hela resan kan inte vara digital och annonserna får inte sälja medicinen. Kalkylen räknar redan med det. Stäm av med jurist före lansering.</p>
+<div class="rule"><h3>Ni får inte göra reklam för medicinen</h3><div><p>Reklam för receptbelagda läkemedel till allmänheten är <a href="https://lagen.nu/2015:315">förbjuden (12 kap. 1 § läkemedelslagen)</a>. Yazen <a href="https://lakartidningen.se/nyheter/natklinik-forbjuds-gora-reklam-for-ozempic-hotas-med-dryga-viten/">stoppades i december 2024</a> med hot om 750 000 kr i vite per överträdelse.</p><p>Annonsera testet och läkarkontakten. Nämn inte Ozempic, Wegovy eller hårmedicinen. Testosteron är både hormonet ni mäter och läkemedlet, så låt en jurist läsa de annonserna.</p></div></div>
+<div class="rule"><h3>Instagram är en osäker huvudkanal</h3><div><p>Meta tillåter annonser för receptbelagda läkemedel <a href="https://transparency.meta.com/policies/ad-standards/restricted-goods-services/drugs-pharmaceuticals/">bara i USA, Kanada och Nya Zeeland</a>. Policyn säger inget tydligt om rena hälsotester.</p><p>Prova tidigt med liten budget och bygg Google, sök och samarbeten parallellt.</p></div></div>
+<div class="rule"><h3>Knapptestet sorterar, det ställer ingen diagnos</h3><div><p>Provet ska tas <a href="https://www.rvn.se/globalassets/delade-dokument/behandlingslinjer/endokrina-organ/testosteronbrist-hos-man-bhl.pdf">fastande mellan 07 och 10</a>. Över 12 nmol/L är sannolikt normalt, 8 till 12 är gråzon, under 8 är sannolik brist. Ett andra morgonprov <a href="https://www.testmottagningen.se/en/artiklar/halsa-och-livsstil/testosteronbrist-var-gar-gransen-for-behandling-har-ar-svaret">bör bekräfta</a>. Studier av prov från överarmen visar <a href="https://probatix.com/en/wissen/kapillarblut-genauigkeit-studien/">god överensstämmelse</a>, men vissa små provrör sänkte testosteronvärdet med 6 till 19 %.</p><p>Räkna med venprov för alla som går vidare. Det ligger i utredningen.</p></div></div>
+<div class="rule"><h3>Behandling kräver ett fysiskt moment</h3><div><p>Region Västernorrlands riktlinje kräver PSA före behandling och prostataundersökning för män över 45. Rewell har <a href="https://rewell.se/page/testosteronbrist/">en fysisk hälsokontroll</a> i sitt startpaket på 2 995 kr.</p><p>För vikt fick Yazen <a href="https://lakartidningen.se/aktuellt/nyheter/2025/02/viktminskningsklinik-far-ivo-kritik">kritik av IVO</a> för att patienterna själva uppgav vikt och BMI. Ett formulär räcker alltså inte. Någon måste kontrollera uppgifterna.</p></div></div>
+<div class="rule"><h3>Potensproblem kan vara tecken på något annat</h3><div><p>Högt blodtryck, åderförfettning och diabetes <a href="https://www.1177.se/Stockholm/sjukdomar--besvar/konsorgan/besvar-vid-sex/svart-att-fa-stand/">kan ligga bakom</a>. Svensk andrologisk förenings ordförande <a href="https://lakartidningen.se/nyheter/lakare-ska-forskriva-lakemedel-for-impotens-utan-att-traffa-patienten/">varnade 2015</a> för att sådant missas när bedömningen bara bygger på ett formulär.</p><p>Elisabet behöver bestämma vilka frågor och kontroller som krävs, bland annat om hjärtmedicin med nitrater. Kalkylen räknar med 10 minuters läkartid. Annonsera läkarbedömningen, aldrig läkemedlet.</p></div></div>
+<div class="rule"><h3>Testosteronmarknaden är mindre än den ser ut</h3><div><p>Drygt <a href="https://www.tv4.se/artikel/7M9kbZzrUleQXyerJNi5ot/oeverlaekarens-larm-maen-far-testosteron-pa-recept-helt-i-onoedan">26 000 svenska män</a> fick testosteron på recept 2024, och en överläkare varnar för att många får det i onödan. En <a href="https://www.tv4.se/artikel/6SQDiAS4i15gliU1GgshKW/vardfoeretag-sprider-falska-myter-om-testosteronbrist-hos-maen">annan bedömning av samma läkare</a> är att brist med symtom drabbar ungefär en man av tusen.</p><p id="share"></p></div></div>
+<div class="rule"><h3>Momsen blir en kostnad</h3><div><p>Sjukvård är momsfri, vilket normalt betyder att ni inte får dra av momsen på annonser och system. Kalkylen lägger därför på 25 %. En inhyrd läkare på faktura <a href="https://skatteverket.se/foretag/moms/sarskildamomsregler/vardforetagochpersonaluthyrning.4.8cd61f61691938ed1ae29.html?q=moms">ska normalt ha 25 % moms</a>, så anställning kan bli billigare. Stäm av med en redovisare.</p></div></div>
+<div class="rule"><h3>Tillsynen skärps</h3><div><p>En <a href="https://lagen.nu/sou/2026:19">statlig utredning från mars 2026</a> vill ge IVO insyn i alla recept och rätt att tillfälligt begränsa förskrivning. Lagändringarna föreslås gälla från 1 juli 2027.</p><p>En köpare kommer att granska journaler och förskrivning. Kvalitetsrollen börjar därför i liten skala redan år 2.</p></div></div>
+</div></section>
+<div id="tip" hidden></div>
+<script>
+{
+// Månadsmodell, fasta priser, SEK. in = antaganden, ut = år för år.
+const YEARS = 7;
+const PRODUCTS = ['testo', 'vikt', 'har', 'kombi'];
+const OMRADEN = [...PRODUCTS, 'potens']; // potens säljs styckvis, inte som abonnemang
+const kostTest = a => a.kKnapp + a.kKit + a.kPorto + a.kLabb;
+function run(a) {
+  const subs = { testo: 0, vikt: 0, har: 0, kombi: 0 };
+  let cash = -a.startkostnad * 1000, low = cash, lowMonth = 0, cumProfit = cash, breakEven = null, lossSince = 0;
+  const years = [], months = [], pot = [];
+  const pay = 1 - a.betalavgift / 100;
+  for (let m = 0; m < YEARS * 12; m++) {
+    const y = Math.floor(m / 12);
+    if (m % 12 === 0) years.push({ tester: 0, nya: 0, rTest: 0, rUtr: 0, rTesto: 0, rVikt: 0, rHar: 0, rKombi: 0, rPotens: 0, potSt: 0, kVar: 0, kLak: 0, kMkt: 0, kPers: 0, kOvr: 0, skatt: 0, lakTim: 0, startkostnad: y ? 0 : a.startkostnad * 1000, p: Object.fromEntries(OMRADEN.map(p => [p, { start: 0, abb: 0, prov: 0, lak: 0, stod: 0, mkt: 0, ovr: 0 }])) });
+    const Y = years[y];
+    const mkt = a.mkt[y] * 1000, infl = Math.pow(1 + a.cacOkning / 100, y), org = 1 + a.organisk / 100;
+    const mixSum = (a.mixTesto + a.mixVikt + a.mixHar) || 1;
+    const tests = mkt * a.mixTesto / mixSum / (a.cacTest * infl) * org;
+    const utr = tests * a.lagt / 100 * a.vidare / 100;
+    const nT = utr * a.kvalar / 100;
+    const nV = mkt * a.mixVikt / mixSum / (a.cacVikt * infl) * org + tests * a.korsVikt / 100;
+    const nH = mkt * a.mixHar / mixSum / (a.cacHar * infl) * org + tests * a.korsHar / 100;
+    const k = a.kombi / 100, nK = k * (nT + nV + nH);
+    const add = { testo: nT * (1 - k), vikt: nV * (1 - k), har: nH * (1 - k), kombi: nK };
+    for (const p of PRODUCTS) subs[p] = subs[p] * (1 - a['churn_' + p] / 100) + add[p];
+    const rec = {}; let rSub = 0, varSub = 0, min = 0;
+    for (const p of PRODUCTS) { rec[p] = subs[p] * a['pris_' + p]; rSub += rec[p]; varSub += subs[p] * a['kost_' + p]; min += subs[p] * a['min_' + p]; }
+    // Potens: de testade som inte får testosteronbehandling erbjuds en läkarbedömning. En andel förnyar efter tolv månader.
+    const potNy = (tests - nT) * a.potAndel / 100, potForny = (pot[m - 12] || 0) * a.potForny / 100;
+    pot.push(potNy + potForny);
+    const rPot = potNy * a.prisPotens + potForny * a.prisPotForny, minPot = potNy * a.min_potens + potForny * a.min_potForny;
+    const viktStart = nV * a.startVikt;
+    const rTest = tests * a.prisTest, rUtr = utr * a.prisUtr + viktStart;
+    const rev = rTest + rUtr + rSub + rPot;
+    const kVar = tests * kostTest(a) + utr * a.kostUtr + nV * a.kostStartVikt + varSub + rev * (1 - pay);
+    min += tests * a.min_test + (utr + nV) * a.min_utr + nH * 10 + minPot;
+    const tim = Math.max(min / 60, a.lakMin * 4.33);
+    const kLak = tim * a.lakTim;
+    const moms = 1 + a.moms / 100;
+    const kMkt = mkt * moms;
+    const act = subs.testo + subs.vikt + subs.har + subs.kombi;
+    const tung = act - 0.75 * subs.har; // hårpatienter kräver en fjärdedel så mycket stöd
+    const po = 1 + a.sociala / 100;
+    const kPers = po * 1000 * (a.fteVd[y] * a.lonVd + a.fteMkt[y] * a.lonMkt + a.fteTech[y] * a.lonTech + a.fteKval[y] * a.lonKval + tung / a.subPerSsk * a.lonSsk);
+    const kOvr = (a.system[y] * 1000 + a.overhead[y] * 1000 + rev * a.ovrigt / 100) * moms;
+    const ebitda = rev - kVar - kLak - kMkt - kPers - kOvr;
+    // Per produktområde. Kombination bär sin andel av tester, startavgifter och annonser. Resten är gemensamt.
+    const kanal = { testo: mkt * a.mixTesto / mixSum, vikt: mkt * a.mixVikt / mixSum, har: mkt * a.mixHar / mixSum };
+    const in_ = { testo: tests * a.prisTest + utr * a.prisUtr, vikt: viktStart, har: 0 };
+    const pr = { testo: tests * kostTest(a) + utr * a.kostUtr, vikt: nV * a.kostStartVikt, har: 0 };
+    const mi = { testo: tests * a.min_test + utr * a.min_utr, vikt: nV * a.min_utr, har: nH * 10 };
+    const del = (o, p) => p === 'kombi' ? k * (o.testo + o.vikt + o.har) : (1 - k) * o[p];
+    for (const p of PRODUCTS) {
+      const P = Y.p[p], s = del(in_, p), o = s + rec[p];
+      P.start += s; P.abb += rec[p];
+      P.prov += del(pr, p) + subs[p] * a['kost_' + p] + o * (1 - pay);
+      P.lak += (del(mi, p) + subs[p] * a['min_' + p]) / 60 * a.lakTim;
+      P.stod += subs[p] * (p === 'har' ? 0.25 : 1) / a.subPerSsk * a.lonSsk * 1000 * po;
+      P.mkt += del(kanal, p) * moms;
+      P.ovr += o * a.ovrigt / 100 * moms;
+    }
+    { const P = Y.p.potens; P.start += rPot; P.prov += rPot * (1 - pay); P.lak += minPot / 60 * a.lakTim; P.ovr += rPot * a.ovrigt / 100 * moms; }
+    Y.rPotens += rPot; Y.potSt += potNy + potForny;
+    const before = cumProfit; cumProfit += ebitda;
+    const skatt = Math.max(0, Math.max(0, cumProfit) - Math.max(0, before)) * 0.206;
+    cash += ebitda - skatt;
+    if (cash < low) { low = cash; lowMonth = m + 1; }
+    if (ebitda < 0) lossSince = m + 1;
+    Y.tester += tests; Y.nya += nT + nV + nH; Y.rTest += rTest; Y.rUtr += rUtr;
+    Y.rTesto += rec.testo; Y.rVikt += rec.vikt; Y.rHar += rec.har; Y.rKombi += rec.kombi;
+    Y.kVar += kVar; Y.kLak += kLak; Y.kMkt += kMkt; Y.kPers += kPers; Y.kOvr += kOvr; Y.skatt += skatt; Y.lakTim += tim;
+    if (m % 12 === 11) {
+      Y.subs = { ...subs }; Y.aktiva = act;
+      Y.oms = Y.rTest + Y.rUtr + Y.rTesto + Y.rVikt + Y.rHar + Y.rKombi + Y.rPotens;
+      Y.ebitda = Y.oms - Y.kVar - Y.kLak - Y.kMkt - Y.kPers - Y.kOvr - Y.startkostnad;
+      for (const p of OMRADEN) { const P = Y.p[p]; P.oms = P.start + P.abb; P.bidrag = P.oms - P.prov - P.lak - P.stod - P.mkt - P.ovr; }
+      Y.gemensamt = OMRADEN.reduce((s, p) => s + Y.p[p].bidrag, 0) - Y.ebitda;
+      Y.mrr = rSub; Y.kassa = cash; Y.fte = a.fteVd[y] + a.fteMkt[y] + a.fteTech[y] + a.fteKval[y] + tung / a.subPerSsk;
+      const vS = Y.oms * a.mOms, vE = Math.max(0, Y.ebitda) * a.mEbitda;
+      Y.vS = vS; Y.vE = vE;
+      Y.varde = a.metod === 'oms' ? vS : a.metod === 'ebitda' ? vE : (vS + vE) / 2;
+    }
+    months.push({ ebitda, cash });
+  }
+  breakEven = lossSince >= YEARS * 12 ? null : lossSince + 1;
+  const hit = years.findIndex(y => y.varde >= a.mal * 1e6);
+  return { years, months, low: Math.max(0, -low), lowMonth, breakEven, hit: hit < 0 ? null : hit + 1 };
+}
+// Enhetsekonomi per ny abonnent år 1, efter rörlig kostnad och läkartid.
+function unit(a) {
+  const conv = a.lagt * a.vidare * a.kvalar / 1e6, moms = 1 + a.moms / 100, lak = a.lakTim / 60, pay = a.betalavgift / 100;
+  const o = 1 + a.organisk / 100;
+  const life = p => 100 / a['churn_' + p];
+  const mm = p => a['pris_' + p] * (1 - pay) - a['kost_' + p] - a['min_' + p] * lak - a.lonSsk * 1000 * (1 + a.sociala / 100) / a.subPerSsk * (p === 'har' ? 0.25 : 1);
+  const testNetto = a.prisTest * (1 - pay) - kostTest(a) - a.min_test * lak;
+  const utrNetto = a.prisUtr * (1 - pay) - a.kostUtr - a.min_utr * lak;
+  const cT = conv ? (a.cacTest * moms / o - testNetto - a.lagt * a.vidare / 1e4 * utrNetto) / conv : Infinity;
+  const cV = a.cacVikt * moms / o - (a.startVikt * (1 - pay) - a.kostStartVikt - a.min_utr * lak);
+  const cH = a.cacHar * moms / o + 10 * lak;
+  return [['testo', cT], ['vikt', cV], ['har', cH]].map(([p, cac]) => ({ p, cac, man: mm(p), life: life(p), ltv: mm(p) * life(p) }));
+}
+const BAS = {
+  mal: 100, exitAr: 6, metod: 'snitt', mOms: 1.8, mEbitda: 7.5, upfront: 60, agande: 70,
+  prisTest: 695, prisUtr: 1995, startVikt: 795, pris_testo: 569, pris_vikt: 499, pris_har: 169, pris_kombi: 799,
+  mkt: [60, 200, 450, 800, 1200, 1550, 1800], mixTesto: 45, mixVikt: 45, mixHar: 10,
+  cacTest: 380, cacVikt: 1800, cacHar: 650, organisk: 20, cacOkning: 5,
+  lagt: 25, vidare: 55, kvalar: 50, korsVikt: 5, korsHar: 4, kombi: 10,
+  potAndel: 10, prisPotens: 395, potForny: 50, prisPotForny: 295, min_potens: 10, min_potForny: 5,
+  churn_testo: 5, churn_vikt: 7, churn_har: 5, churn_kombi: 4,
+  kKnapp: 180, kKit: 20, kPorto: 110, kLabb: 190, kostUtr: 1200, kostStartVikt: 400, kost_testo: 70, kost_vikt: 40, kost_har: 5, kost_kombi: 90, betalavgift: 2,
+  lakTim: 1200, lakMin: 3, min_test: 3, min_utr: 30, min_testo: 3, min_vikt: 3, min_har: 0.5, min_kombi: 4,
+  fteVd: [0, 0.25, 0.5, 1, 1, 1, 1], fteMkt: [0.5, 0.5, 1, 1.5, 2, 2.5, 3], fteTech: [0, 0, 0.5, 1, 1.5, 2, 2], fteKval: [0, 0.1, 0.25, 0.5, 1, 1.5, 2],
+  lonVd: 80, lonMkt: 48, lonTech: 58, lonKval: 50, lonSsk: 42, subPerSsk: 900, sociala: 42,
+  system: [4, 7, 12, 15, 20, 25, 25], overhead: [8, 10, 15, 20, 25, 30, 30], ovrigt: 3, startkostnad: 150, moms: 25
+};
+const SCENARIER = {
+  bas: { namn: 'Grundplan', a: BAS },
+  fors: { namn: 'Försiktig', a: { ...BAS, mkt: [60, 150, 250, 350, 450, 550, 650], cacTest: 440, cacVikt: 2150, cacHar: 800, kvalar: 40, potAndel: 5, churn_testo: 7, churn_vikt: 8.5, churn_har: 6, churn_kombi: 5, mOms: 1.3, mEbitda: 5 } },
+  off: { namn: 'Offensiv', a: { ...BAS, mkt: [80, 260, 600, 1050, 1500, 1900, 2200], cacTest: 340, cacVikt: 1600, cacHar: 580, potAndel: 15, churn_testo: 4, churn_vikt: 6, churn_har: 4, churn_kombi: 3, mOms: 2.2, mEbitda: 8 } }
+};
+// Spakarna i känslighetsanalysen: skala med faktor f. sämre = riktningen som sänker värdet.
+const SPAKAR = [
+  ['Abonnemangspriser', (a, f) => ({ ...a, pris_testo: a.pris_testo * f, pris_vikt: a.pris_vikt * f, pris_har: a.pris_har * f, pris_kombi: a.pris_kombi * f }), a => a.pris_testo, 'kr för testosteron', 1],
+  ['Uppsägningar', (a, f) => ({ ...a, churn_testo: a.churn_testo * f, churn_vikt: a.churn_vikt * f, churn_har: a.churn_har * f, churn_kombi: a.churn_kombi * f }), a => a.churn_vikt, '% per månad för vikt', -1],
+  ['Annonskostnad per kund', (a, f) => ({ ...a, cacTest: a.cacTest * f, cacVikt: a.cacVikt * f, cacHar: a.cacHar * f }), a => a.cacTest, 'kr per sålt test', -1],
+  ['Marknadsbudget', (a, f) => ({ ...a, mkt: a.mkt.map(x => x * f) }), a => a.mkt[a.exitAr - 1], 'tkr per månad exitåret', 1],
+  ['Köparens multiplar', (a, f) => ({ ...a, mOms: a.mOms * f, mEbitda: a.mEbitda * f }), a => a.mOms, 'gånger omsättningen', 1],
+  ['Pris på hemtestet', (a, f) => ({ ...a, prisTest: a.prisTest * f }), a => a.prisTest, 'kr', 1],
+  ['Andel testade som får behandling', (a, f) => ({ ...a, kvalar: a.kvalar * f }), a => a.lagt * a.vidare * a.kvalar / 1e4, '% av alla testade', 1],
+  ['Potens som merförsäljning', (a, f) => ({ ...a, potAndel: a.potAndel * f }), a => a.potAndel, '% av dem utan testosteronbehandling', 1],
+  ['Läkarkostnad', (a, f) => ({ ...a, lakTim: a.lakTim * f }), a => a.lakTim, 'kr per timme', -1]
+];
+const vardeVidExit = a => run(a).years[a.exitAr - 1].varde;
+// Hittar faktorn där värdet blir exakt målet, eller null om ingen rimlig nivå (0,2 till 4 gånger) räcker.
+function grans(a, skala) {
+  const g = f => vardeVidExit(skala(a, f)) - a.mal * 1e6;
+  let bast = null;
+  for (let i = 0, p = 0.2, gp = g(0.2); i < 38; i++) {
+    const n = p + 0.1, gn = g(n);
+    if (gp * gn <= 0) { let lo = p, hi = n, gl = gp; for (let j = 0; j < 25; j++) { const mid = (lo + hi) / 2, gm = g(mid); if (gl * gm <= 0) hi = mid; else { lo = mid; gl = gm; } } if (bast === null || Math.abs(lo - 1) < Math.abs(bast - 1)) bast = lo; }
+    p = n; gp = gn;
+  }
+  return bast;
+}
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const nf = (x, d = 0) => (Math.abs(x) < .5 * 10 ** -d ? 0 : x).toLocaleString('sv-SE', { minimumFractionDigits: d, maximumFractionDigits: d });
+const mk = x => { const v = x / 1e6; return nf(v, Math.abs(v) < 20 ? 1 : 0); };
+const kr = x => isFinite(x) ? nf(x) + ' kr' : 'går inte';
+const NAMN = { testo: 'Testosteron', vikt: 'Vikt', har: 'Hår', kombi: 'Kombination', potens: 'Potens' };
+// [id, etikett, min, max, steg, enhet, not]
+const G1 = [
+ ['Priser till kund', [
+  ['prisTest','Hemtest testosteron',195,1995,5,'kr','Vad kunden betalar. Rewells blodprov på mottagning kostar 389 kr. Tyska Adon säljer knapptest till konsument från 99,90 euro.'],
+  ['prisUtr','Utredning efter lågt värde',0,3995,5,'kr','Venprov, fysisk kontroll och läkarsamtal. Rewell tar 2 995 kr utan hemtest först.'],
+  ['pris_testo','Abonnemang testosteron',99,1495,5,'kr/mån','Rewell: 569 kr för gel, 789 kr för injektion.'],
+  ['pris_vikt','Abonnemang vikt',99,1495,5,'kr/mån','DrVikt: 399 kr. Rewell: 599 kr.'],
+  ['pris_har','Abonnemang hår',49,595,5,'kr/mån','Min uppskattning. Jag hittade inget svenskt pris att jämföra med.'],
+  ['pris_kombi','Abonnemang kombination',199,1995,5,'kr/mån','Två eller fler områden med samma läkarkontakt.'],
+  ['prisPotens','Potens, läkarbedömning',0,1495,5,'kr','Vården Online listar 199 kr och 599 kr hos två vårdgivare.'],
+  ['prisPotForny','Potens, årlig förnyelse',0,1495,5,'kr','Min uppskattning.']]],
+ ['Vad ett hemtest kostar er', [
+  ['kKnapp','Knappen',5,1000,5,'kr','Uppskattat volympris. Offert behövs. Stick i fingret kostar omkring 20 kr.'],
+  ['kKit','Rör, kartong och etikett',0,150,5,'kr','Min uppskattning.'],
+  ['kPorto','Porto fram och tillbaka',0,250,5,'kr','Frimärkspris 2027: 72 kr för 250 g och 48 kr för 100 g. Företagsavtal bör bli lägre.'],
+  ['kLabb','Analys av testosteron',20,500,5,'kr','Region Jönköping tar 190 kr av externa kunder.']]],
+ ['Vad en kund kostar i annonser', [
+  ['cacTest','Per sålt testosterontest',100,1500,10,'kr','Min uppskattning. Det här är första siffran att mäta på riktigt.'],
+  ['cacVikt','Per ny viktpatient',300,6000,50,'kr','Min uppskattning. Hård konkurrens.'],
+  ['cacHar','Per ny hårpatient',100,3000,25,'kr','Min uppskattning.'],
+  ['cacOkning','Dyrare annonser varje år',0,30,1,'%','När de lättaste kunderna är tagna.'],
+  ['organisk','Kunder utan annons',0,100,1,'% extra','Rekommendationer och sök, ovanpå de köpta.']]],
+ ['Hur många som lämnar varje månad', [
+  ['churn_testo','Testosteron',.5,25,.5,'%','Äldre amerikanska data visar i snitt sex månader på gel. 5 % kräver bättre uppföljning än så.'],
+  ['churn_vikt','Vikt',.5,25,.5,'%','I USA slutade 65 % inom ett år, vilket motsvarar drygt 8 %.'],
+  ['churn_har','Hår',.5,25,.5,'%','Min uppskattning.'],
+  ['churn_kombi','Kombination',.5,25,.5,'%','Antas stanna längst.']]],
+ ['Försäljningen', [
+  ['mal','Mål',10,500,5,'Mkr',''],
+  ['mOms','Köparen betalar per omsättningskrona',.3,5,.1,'gånger','Jämförbara stora affärer ligger på 2,2 till 2,6.'],
+  ['mEbitda','Köparen betalar per vinstkrona',2,20,.5,'gånger','Nordiskt vårdsnitt 7,8. Runt 5 för mindre bolag.'],
+  ['upfront','Kontant vid tillträdet',10,100,5,'%','ZAVA 59 %, Eucalyptus omkring 21 %.'],
+  ['agande','Grundarnas ägarandel vid försäljning',10,100,5,'%','Resten går till investerare och personal.']]]];
+const G2 = [
+ ['Från test till behandling', [
+  ['lagt','Har lågt värde på hemtestet',5,60,1,'%','Män med symtom, inte alla män. Uppskattning.'],
+  ['vidare','Av dem gör utredningen',5,100,1,'%',''],['kvalar','Av dem får behandling',5,100,1,'%','Läkarens beslut, inte ett säljmål.'],
+  ['korsVikt','Av alla testade börjar med vikt',0,30,.5,'%','Män med normalt värde har ofta annan orsak till symtomen.'],['korsHar','Av alla testade börjar med hår',0,30,.5,'%',''],
+  ['kombi','Av nya väljer kombination',0,60,1,'%',''],
+  ['potAndel','Av dem utan testosteronbehandling köper potensbedömning',0,50,1,'%','Min uppskattning. Mät den tidigt.'],['potForny','Av dem förnyar varje år',0,100,5,'%','Min uppskattning.']]],
+ ['Fördelning av annonspengar', [
+  ['mixTesto','Testosteron',0,100,5,'delar','Räknas om till andelar.'],['mixVikt','Vikt',0,100,5,'delar',''],['mixHar','Hår',0,100,5,'delar','']]],
+ ['Kostnad per händelse', [
+  ['kostUtr','Utredning: venprov och fysisk kontroll',100,3000,50,'kr','Läkartid tillkommer.'],
+  ['startVikt','Startavgift vikt',0,2995,5,'kr','Rewells ordinarie är 1 195 kr.'],['kostStartVikt','Blodprov och vägning, vikt',0,2000,25,'kr',''],
+  ['kost_testo','Prover per testosteronkund',0,400,5,'kr/mån','Kontroll efter 3 månader, sedan årligen.'],['kost_vikt','Prover per viktkund',0,400,5,'kr/mån',''],['kost_har','Kostnad per hårkund',0,200,5,'kr/mån',''],['kost_kombi','Prover per kombinationskund',0,400,5,'kr/mån',''],
+  ['betalavgift','Betalavgifter',0,6,.1,'%','']]],
+ ['Läkarens tid', [
+  ['lakTim','Läkare, full kostnad per timme',500,3000,50,'kr','Marknadsmässigt, inklusive sociala avgifter.'],['lakMin','Minsta läkartid från start',0,40,1,'tim/vecka','Medicinskt ansvar även när patienterna är få.'],
+  ['min_test','Per hemtest',0,30,1,'min',''],['min_utr','Per utredning och viktstart',0,90,5,'min',''],['min_testo','Testosteronkund',0,20,.5,'min/mån',''],['min_vikt','Viktkund',0,20,.5,'min/mån',''],['min_har','Hårkund',0,20,.5,'min/mån',''],['min_kombi','Kombinationskund',0,20,.5,'min/mån',''],['min_potens','Per potensbedömning',0,60,1,'min','Frågor om hjärta, blodtryck och andra läkemedel ingår.'],['min_potForny','Per potensförnyelse',0,60,1,'min','']]],
+ ['Övrigt', [
+  ['ovrigt','Övrigt',0,20,.5,'% av oms.',''],['startkostnad','Engångskostnad före start',0,5000,50,'tkr','Slimmat: färdiga system, avtal och juristgenomgång.'],['moms','Moms som inte kan dras av',0,25,1,'%','På annonser och system.']]]];
+const G3 = [['Månadslöner', [
+  ['lonVd','VD',30,200,1,'tkr',''],['lonMkt','Marknad',30,150,1,'tkr',''],['lonTech','Produkt och teknik',30,150,1,'tkr',''],['lonKval','Kvalitet och ekonomi',30,150,1,'tkr',''],['lonSsk','Sjuksköterska',30,100,1,'tkr','']]],
+ ['Påslag och takt', [['sociala','Sociala avgifter, pension och semester',30,70,1,'%','Arbetsgivaravgiften är 31,42 %.'],['subPerSsk','Patienter per sjuksköterska',100,4000,50,'st','Hårpatienter räknas som en fjärdedel.']]]];
+const FTE = [['fteVd','VD-lön'],['fteMkt','Marknad'],['fteTech','Produkt och teknik'],['fteKval','Kvalitet och ekonomi']];
+const FIX = [['system','Journal, app och betalning'],['overhead','Försäkring, jurist, redovisning']], AR = [...FTE, ...FIX];
+const SPEC = {}; for (const G of [G1, G2, G3]) for (const [, L] of G) for (const l of L) SPEC[l[0]] = l;
+const copy = o => JSON.parse(JSON.stringify(o));
+// Läser in sparade värden och släpper bara igenom giltiga tal.
+const clean = o => { const r = copy(BAS); if (o) for (const k in BAS) { const v = o[k]; if (Array.isArray(BAS[k])) { if (Array.isArray(v)) r[k] = BAS[k].map((d, i) => Number.isFinite(v[i]) && v[i] >= 0 ? v[i] : d); } else if (k === 'metod') { if (['snitt', 'oms', 'ebitda'].includes(v)) r[k] = v; } else if (k === 'exitAr') { if ([3, 4, 5, 6, 7].includes(v)) r[k] = v; } else if (Number.isFinite(v) && v >= (SPEC[k] ? SPEC[k][2] : 0)) r[k] = v; } return r; };
+let A = copy(BAS), hist = [], lastKey = '', R;
+
+const lev = ([id, l, mi, ma, st, u, no]) => `<div class="lev"><label for="${id}">${l}</label><span class="n"><input type="number" id="${id}" min="${mi}" step="any" inputmode="decimal">${u}</span><input type="range" id="${id}-r" min="${mi}" max="${ma}" step="${st}" aria-label="${l}, reglage">${no ? `<small>${no.replace(/(\d) (?=\d|%|kr)/g, '$1\u00a0')}</small>` : ''}</div>`;
+const grp = G => G.map(([h, L]) => `<div><h3>${h}</h3>${L.map(lev).join('')}</div>`).join('');
+$('levers').innerHTML = grp(G1); $('levers2').innerHTML = grp(G2); $('levers3').innerHTML = grp(G3);
+$('levers').lastElementChild.insertAdjacentHTML('beforeend', `<div class="lev"><label for="metod">Värderas på</label><select id="metod"><option value="snitt">Snitt av båda</option><option value="oms">Omsättning</option><option value="ebitda">Vinst (EBITDA)</option></select></div>`);
+$('exitAr').innerHTML = [3, 4, 5, 6, 7].map(y => `<option value="${y}">år ${y}</option>`).join('');
+const thY = `<tr><th class="name"></th>${[1, 2, 3, 4, 5, 6, 7].map(y => `<th>År ${y}</th>`).join('')}</tr>`;
+const yr = (k, l) => `<tr><td class="name">${l}</td>${[0, 1, 2, 3, 4, 5, 6].map(i => `<td><input type="number" id="${k}-${i}" min="0" step="any" inputmode="decimal" aria-label="${l} år ${i + 1}"></td>`).join('')}</tr>`;
+$('tMkt').innerHTML = thY + yr('mkt', 'Annonser'); $('tFte').innerHTML = thY + FTE.map(f => yr(...f)).join(''); $('tFix').innerHTML = thY + FIX.map(f => yr(...f)).join('');
+$('scen').innerHTML = Object.entries(SCENARIER).map(([k, s]) => `<button type="button" data-s="${k}">${s.namn}</button>`).join('');
+$('lg').innerHTML = ['Tester och utredning', 'Testosteron', 'Vikt', 'Hår', 'Kombination', 'Potens'].map((n, i) => `<span><i style="background:var(--s${i + 1})"></i>${n}</span>`).join('');
+
+function paint(skip) {
+  for (const id in SPEC) { const v = Math.round(A[id] * 100) / 100; if (skip !== id) $(id).value = v; $(id + '-r').value = v; }
+  for (const k of ['mkt', ...AR.map(f => f[0])]) A[k].forEach((v, i) => { if (skip !== k + '-' + i) $(k + '-' + i).value = v; });
+  $('metod').value = A.metod; $('exitAr').value = A.exitAr;
+  document.querySelectorAll('[data-s]').forEach(b => { const s = { ...SCENARIER[b.dataset.s].a, exitAr: A.exitAr }; b.setAttribute('aria-pressed', JSON.stringify(clean(s)) === JSON.stringify(clean(A))); });
+  $('undo').disabled = !hist.length;
+}
+function calc() {
+  R = run(A); const Y = R.years, E = Y[A.exitAr - 1], mal = A.mal * 1e6, ok = E.varde >= mal;
+  const t = (E.varde / 1e6), al = R.hit;
+  $('finding').textContent = al ? `Planen når ${nf(A.mal)} miljoner år ${al}` : `Planen når inte ${nf(A.mal)} miljoner på sju år`;
+  $('big').textContent = nf(t) + ' Mkr';
+  $('bigsub').textContent = ok ? `${nf(t - A.mal)} Mkr över målet` : `${nf(A.mal - t)} Mkr kvar till målet`;
+  const kont = E.varde * A.upfront / 100;
+  $('payout').textContent = `${nf(kont / 1e6)} Mkr kontant vid tillträdet och ${nf(Math.round(t) - Math.round(kont / 1e6))} Mkr senare mot uppsatta mål. Grundarnas del av helheten är ${nf(E.varde * A.agande / 1e8)} Mkr före skatt.`;
+  const be = R.breakEven ? `månad ${R.breakEven}` : 'inte inom 7 år';
+  $('keys').innerHTML = [[mk(R.low) + ' Mkr', R.lowMonth === 84 ? 'behövs på sju år, och kassan faller fortfarande' : `behövs i kapital, lägst kassa månad ${R.lowMonth || 1}`], [be, 'går bolaget med vinst varje månad'], [nf(E.aktiva), `abonnenter år ${A.exitAr}`], [mk(E.oms) + ' Mkr', `omsättning år ${A.exitAr}`], [mk(E.ebitda) + ' Mkr', `EBITDA år ${A.exitAr}, ${nf(E.oms ? E.ebitda / E.oms * 100 : 0)} % marginal`]].map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join('');
+  $('barin').innerHTML = [[`${nf(t)} Mkr`, `värde år ${A.exitAr}`], [`${mk(R.low)} Mkr`, 'kapitalbehov'], [`${mk(E.ebitda)} Mkr`, 'EBITDA'], [nf(E.aktiva), 'abonnenter']].map(([b, s]) => `<span><b>${b}</b> ${s}</span>`).join('');
+  const tm = E.subs.testo + E.subs.kombi;
+  $('share').textContent = `Er plan har ${nf(E.subs.testo)} testosteronabonnenter och ${nf(E.subs.kombi)} med kombination år ${A.exitAr}. Om alla de får testosteron motsvarar det ${nf(tm / 260, 0)} % av dagens behandlade män.` + (tm / 260 > 15 ? ' Det är en mycket hög andel för ett nytt bolag.' : '');
+  // resan
+  const s = (a, h, p) => `<li><b>${h}</b><small>${a}</small><p style="margin-top:8px">${p}</p></li>`, y = i => Y[i - 1], X = A.exitAr;
+  $('steps').innerHTML = s('År 1', 'Bevisa att det säljer', `${nf(y(1).tester)} sålda tester och ${nf(y(1).aktiva)} abonnenter. Mät vad ett test kostar att sälja och hur många som blir kvar efter tre månader. Höj inte budgeten förrän båda håller.`)
+   + s('År 2 till ' + (X - 2 > 2 ? X - 2 : 2), 'Gör läkaren utbytbar', `Från ${nf(y(1).lakTim / 52)} till ${nf(y(Math.max(2, X - 2)).lakTim / 52)} läkartimmar i veckan. Skriv ner arbetssättet och ta in fler läkare. Elisabet vill själv att en köpare ska kunna driva bolaget utan henne.`)
+   + s('År ' + (X - 1), 'Visa vinst', `${mk(y(X - 1).oms)} Mkr i omsättning och ${mk(y(X - 1).ebitda)} Mkr i EBITDA. Köpare av mindre bolag betalar för vinst, återkommande intäkter och ren tillsynshistorik.`)
+   + s('År ' + X, 'Sälj', `${nf(E.aktiva)} abonnenter ger ${mk(E.mrr * 12)} Mkr per år i återkommande intäkter. Börja prata med apotek, vårdkoncerner och internationella manshälsobolag minst ett år tidigare.`);
+  // resultaträkning
+  const line = (l, f, c = '') => `<tr class="${c}"><td class="name">${l}</td>${Y.map((y, i) => { const v = f(y); return `<td class="${i === X - 1 && c !== 'x' ? 'x' : ''}${c === 'sum' && String(v).startsWith('−') ? ' neg' : ''}">${v}</td>`; }).join('')}</tr>`;
+  const M = f => y => mk(f(y));
+  $('pl').innerHTML = thY + line('Sålda hemtester, st', y => nf(y.tester)) + line('Abonnenter vid årets slut', y => nf(y.aktiva)) + line('Potensbedömningar och förnyelser, st', y => nf(y.potSt)) + line('Tester och utredning', M(y => y.rTest + y.rUtr)) + PRODUCTS.map(p => line('Abonnemang ' + NAMN[p].toLowerCase(), M(y => y['r' + p[0].toUpperCase() + p.slice(1)]))).join('') + line('Potensbedömningar och förnyelser', M(y => y.rPotens)) + line('Omsättning', M(y => y.oms), 'sum')
+   + line('Prover, kit och betalavgifter', M(y => -y.kVar)) + line('Läkare', M(y => -y.kLak)) + line('Annonser med moms', M(y => -y.kMkt)) + line('Personal', M(y => -y.kPers)) + line('System och övrigt', M(y => -y.kOvr - y.startkostnad)) + line('EBITDA', M(y => y.ebitda), 'sum')
+   + line('Bolagsskatt', M(y => -y.skatt)) + line('Kassa vid årets slut', M(y => y.kassa)) + line('Heltidstjänster utöver läkare', y => nf(y.fte, 1)) + line('Läkartimmar per vecka', y => nf(y.lakTim / 52)) + line('Värde på omsättning', M(y => y.vS)) + line('Värde på vinst', M(y => y.vE)) + line('Beräknat bolagsvärde', M(y => y.varde), 'sum');
+  area(); testkost(); vdkost(); potens();
+  $('unit').innerHTML = `<tr><th class="name">Per ny abonnent</th><th>Kostar</th><th>Ger per månad</th><th>Stannar</th><th>Ger totalt</th><th>Tillbaka efter</th></tr>` + unit(A).map(u => { const back = u.cac <= 0 ? 'direkt' : u.man <= 0 || u.cac / u.man > 60 ? 'aldrig' : nf(u.cac / u.man, 1) + ' mån'; return `<tr><td class="name">${NAMN[u.p]}</td><td>${kr(u.cac)}</td><td>${kr(u.man)}</td><td>${nf(u.life)} mån</td><td class="${u.ltv < u.cac ? 'neg' : ''}">${kr(u.ltv)}</td><td>${back}</td></tr>`; }).join('');
+  draw(); clearTimeout(calc.t); calc.t = setTimeout(sens, 60);
+}
+function testkost() {
+  const ovr = A.kKit + A.kPorto + A.kLabb, B = { ...A, kKnapp: 180 };
+  const rows = [['Stick i fingret', { ...A, kKnapp: 20 }], ['Knapp i volym', B], ['Knapp till styckpris', { ...A, kKnapp: 350 }], ['Om hela testet kostar 99 euro', { ...A, kKnapp: Math.max(0, 1111 - ovr) }]];
+  if (![20, 180, 350].includes(A.kKnapp)) rows.unshift(['Dina reglage nu', A]);
+  const c = v => `<td class="${v < 0 ? 'neg' : ''}">${kr(v)}</td>`;
+  $('tk').innerHTML = `<tr><th class="name"></th><th>Kostar er</th><th>Kvar före annons</th><th>Kvar efter annons</th><th>Kapitalbehov</th><th>Värde år ${A.exitAr}</th></tr>` + rows.map(([n, a]) => { const q = run(a), kost = kostTest(a), f = a.prisTest * (1 - a.betalavgift / 100) - kost - a.min_test * a.lakTim / 60, e = f - a.cacTest * (1 + a.moms / 100) / (1 + a.organisk / 100); return `<tr class="${a.kKnapp === A.kKnapp ? 'nu' : ''}"><td class="name">${n}${a.kKnapp === A.kKnapp ? ' <small>(används nu)</small>' : ''}</td><td>${kr(kost)}</td>${c(f)}${c(e)}<td>${mk(q.low)} Mkr</td><td>${nf(q.years[a.exitAr - 1].varde / 1e6)} Mkr</td></tr>`; }).join('');
+}
+function vdkost() {
+  const L = [[0, 'Ingen ersättning'], [.25, '25 % av heltid'], [.5, '50 % av heltid'], [1, 'Heltid']], nu = A.fteVd[0], y = R.years[0], pct = v => nf(v * 100) + ' %';
+  if (!L.some(l => l[0] === nu)) L.push([nu, pct(nu) + ' av heltid']);
+  L.sort((p, q) => p[0] - q[0]);
+  $('vdT').textContent = `Ingen separat VD det året. Planen räknar nu med ${nu ? `att VD-arbetet ersätts med ${pct(nu)} av en heltidslön` : 'att VD-arbetet är obetalt'}. Läkartiden betalas alltid: ${nf(y.lakTim / 52, 1)} timmar i veckan för ${kr(A.lakTim)} i timmen, ${nf(y.kLak / 1000)} tkr år 1. VD-lönen är antagen till ${nf(A.lonVd)} tkr i månaden på heltid, plus ${nf(A.sociala)} % i avgifter och pension. Från år 2 räknar planen med ${A.fteVd.slice(1, 4).map(pct).join(', ')} VD-lön år 2, 3 och 4, oavsett vem som är VD.`;
+  $('vd').innerHTML = `<tr><th class="name">Ersättning för VD-arbetet</th><th>Kostar år 1</th><th>EBITDA år 1</th><th>Kapitalbehov</th><th></th></tr>` + L.map(([v, n]) => { const q = run({ ...A, fteVd: [v, ...A.fteVd.slice(1)] }), e = mk(q.years[0].ebitda); return `<tr class="${v === nu ? 'nu' : ''}"><td class="name">${n}</td><td>${nf(v * A.lonVd * (1 + A.sociala / 100) * 12)} tkr</td><td class="${e.startsWith('−') ? 'neg' : ''}">${e} Mkr</td><td>${mk(q.low)} Mkr</td><td>${v === nu ? '<small>används nu</small>' : `<button type="button" data-vd="${v}" aria-label="Använd ${n}">Använd</button>`}</td></tr>`; }).join('');
+}
+$('vd').onclick = e => { const v = e.target.dataset.vd; if (v !== undefined) change('*', () => A.fteVd[0] = +v); };
+function potens() {
+  const L = [0, 5, 10, 20], nu = A.potAndel, X = A.exitAr - 1; if (!L.includes(nu)) L.push(nu); L.sort((p, q) => p - q);
+  $('pot').innerHTML = `<tr><th class="name">Andel som köper</th><th>Omsättning från potens år ${X + 1}</th><th>EBITDA år ${X + 1}</th><th>Bolagsvärde år ${X + 1}</th><th>Kapitalbehov</th><th></th></tr>` + L.map(v => { const q = run({ ...A, potAndel: v }), y = q.years[X], n = v ? nf(v, v % 1 ? 1 : 0) + ' %' : 'Utan potens'; return `<tr class="${v === nu ? 'nu' : ''}"><td class="name">${n}</td><td>${nf(y.rPotens / 1e6, 1)} Mkr</td><td class="${y.ebitda < -5e4 ? 'neg' : ''}">${nf(y.ebitda / 1e6, 1)} Mkr</td><td>${nf(y.varde / 1e6, 1)} Mkr</td><td>${nf(q.low / 1e6, 2)} Mkr</td><td>${v === nu ? '<small>används nu</small>' : `<button type="button" data-pot="${v}" aria-label="Använd ${n}">Använd</button>`}</td></tr>`; }).join('');
+}
+$('pot').onclick = e => { const v = e.target.dataset.pot; if (v !== undefined) change('*', () => A.potAndel = +v); };
+let areaAr = null; // null = följ exitåret
+function area() {
+  const mk = x => nf(x / 1e6, 1); // en decimal genomgående så att raderna går att summera
+  const n = areaAr || A.exitAr, y = R.years[n - 1], P = y.p, T = f => OMRADEN.reduce((s, p) => s + f(P[p]), 0);
+  const best = OMRADEN.reduce((b, p) => P[p].bidrag > P[b].bidrag ? p : b);
+  $('areaH').textContent = P[best].bidrag > 0 ? `${NAMN[best]} bidrar mest år ${n}` : `Inget område går med vinst år ${n}`;
+  $('areaY').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(i => `<button type="button" data-y="${i}" aria-pressed="${i === n}">År ${i}</button>`).join('');
+  const td = v => `<td class="${v.startsWith('−') ? 'neg' : ''}">${v}</td>`;
+  const rad = (l, f, sum) => `<tr class="${sum ? 'sum' : ''}"><td class="name">${l}</td>${OMRADEN.map(p => { const v = mk(f(P[p])); return sum ? td(v) : `<td>${v}</td>`; }).join('')}<td>${mk(T(f))}</td></tr>`;
+  $('area').innerHTML = `<tr><th class="name">Mkr år ${n}</th>${OMRADEN.map(p => `<th>${NAMN[p]}</th>`).join('')}<th>Totalt</th></tr><tr><td class="name">Abonnenter vid årets slut</td>${OMRADEN.map(p => `<td>${p === 'potens' ? '–' : nf(y.subs[p])}</td>`).join('')}<td>${nf(y.aktiva)}</td></tr>`
+   + rad('Tester, startavgifter och bedömningar', q => q.start) + rad('Abonnemang', q => q.abb) + rad('Omsättning', q => q.oms, 1) + rad('Prover, kit och betalavgifter', q => -q.prov) + rad('Läkare', q => -q.lak) + rad('Patientstöd', q => -q.stod) + rad('Annonser med moms', q => -q.mkt) + rad('Övrigt rörligt', q => -q.ovr) + rad('Områdets bidrag', q => q.bidrag, 1)
+   + `<tr><td class="name">Bidrag av omsättningen</td>${OMRADEN.map(p => `<td>${P[p].oms ? nf(P[p].bidrag / P[p].oms * 100) + ' %' : '–'}</td>`).join('')}<td>${y.oms ? nf(T(q => q.bidrag) / y.oms * 100) + ' %' : '–'}</td></tr><tr><td class="name">Gemensamma kostnader</td><td colspan="5"></td><td>${mk(-y.gemensamt)}</td></tr><tr class="sum"><td class="name">EBITDA</td><td colspan="5"></td>${td(mk(y.ebitda))}</tr>`;
+  $('areaT').innerHTML = thY + OMRADEN.map(p => `<tr><td class="name">${NAMN[p]}</td>${R.years.map(z => td(mk(z.p[p].bidrag))).join('')}</tr>`).join('') + `<tr><td class="name">Gemensamma kostnader</td>${R.years.map(z => `<td>${mk(-z.gemensamt)}</td>`).join('')}</tr><tr class="sum"><td class="name">EBITDA</td>${R.years.map(z => td(mk(z.ebitda))).join('')}</tr>`;
+}
+$('areaY').onclick = e => { const i = +e.target.dataset.y; if (i) { areaAr = i; area(); $('areaY').querySelector(`[data-y="${i}"]`).focus(); } };
+function sens() {
+  const v0 = vardeVidExit(A) / 1e6, L = SPAKAR.map(([n, sk, val, u, dir]) => ({ n, sk, val, u, dir, hi: vardeVidExit(sk(A, 1.2)) / 1e6, lo: vardeVidExit(sk(A, .8)) / 1e6 }));
+  L.sort((a, b) => Math.abs(b.hi - b.lo) - Math.abs(a.hi - a.lo));
+  const mx = Math.max(A.mal, ...L.flatMap(l => [l.hi, l.lo])) * 1.02 || 1, p = x => x / mx * 100;
+  $('sensH').textContent = `${L[0].n} och ${L[1].n.toLowerCase()} flyttar värdet mest`;
+  $('torn').innerHTML = L.map(l => { const f = grans(A, l.sk), a = Math.min(l.lo, l.hi), b = Math.max(l.lo, l.hi), g = f === null ? 'når inte målet ensam' : `${nf(l.val(l.sk(A, f)), l.val(A) < 20 ? 1 : 0)} ${l.u}`, worse = l.dir > 0 ? l.lo : l.hi, better = l.dir > 0 ? l.hi : l.lo;
+    return `<div class="torn" data-tip="${l.n}&#10;20 % sämre: ${nf(worse)} Mkr&#10;20 % bättre: ${nf(better)} Mkr"><div><b>${l.n}</b><br><small>${nf(a)} till ${nf(b)} Mkr</small></div><div class="tr"><i style="left:${p(a)}%;width:${Math.max(0, p(v0) - p(a))}%;background:var(--slate)"></i><i style="left:${p(v0)}%;width:${Math.max(0, p(b) - p(v0))}%;background:var(--s1)"></i><u style="left:${p(A.mal)}%"></u></div><div><b>${g}</b><br><small>nu ${nf(l.val(A), l.val(A) < 20 ? 1 : 0)}</small></div></div>`; }).join('') + `<p class="mut" style="margin-top:12px"><small>Grått är sämre än i dag, blått är bättre. Det svarta strecket är målet.</small></p>`;
+}
+const ticks = (lo, hi) => { const r = hi - lo || 1, m = 10 ** Math.floor(Math.log10(r / 4)), s = [1, 2, 5, 10].map(x => x * m).find(x => r / x <= 5), o = []; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) o.push(v); return o; };
+const top4 = (x, y, w, h) => { const r = Math.min(4, h, w / 2); return h <= 0 ? '' : `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+function draw() {
+  const Y = R.years;
+  { const s = $('cVal'), W = s.clientWidth, H = 320, b = 28, t = 26, mx = Math.max(A.mal, ...Y.map(y => y.varde / 1e6)) * 1.08, py = v => H - b - v / mx * (H - b - t), cw = W / 7, w = Math.min(64, cw * .66);
+    s.innerHTML = `<line x1="0" x2="${W}" y1="${H - b}" y2="${H - b}" stroke="var(--line)"/>` + Y.map((y, i) => { const v = y.varde / 1e6, x = i * cw + (cw - w) / 2, e = i === A.exitAr - 1; return `<path d="${top4(x, py(v), w, H - b - py(v))}" fill="var(${e ? '--ink' : '--slate'})"/><rect x="${i * cw}" y="0" width="${cw}" height="${H}" fill="transparent" data-tip="År ${i + 1}&#10;Värde ${nf(v)} Mkr&#10;På omsättning ${nf(y.vS / 1e6)}&#10;På vinst ${nf(y.vE / 1e6)}"/><text x="${x + w / 2}" y="${H - 8}" text-anchor="middle">År ${i + 1}</text>`; }).join('') + `<line x1="0" x2="${W}" y1="${py(A.mal)}" y2="${py(A.mal)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" pointer-events="none"/><text class="v" x="0" y="${py(A.mal) - 8}">Mål ${nf(A.mal)}</text>` + Y.map((y, i) => { const v = y.varde / 1e6, x = i * cw + (cw - w) / 2; return `<text class="v" x="${x + w / 2}" y="${py(v) - 7}" text-anchor="middle" pointer-events="none" style="font-size:15px;paint-order:stroke;stroke:var(--bg);stroke-width:5px">${nf(v)}</text>`; }).join(''); }
+  { const s = $('cRev'), W = s.clientWidth, H = 300, b = 28, t = 22, l = 34, mx = Math.max(1, ...Y.map(y => y.oms / 1e6)) * 1.05, py = v => H - b - v / mx * (H - b - t), cw = (W - l) / 7, w = Math.min(44, cw * .66);
+    s.innerHTML = ticks(0, mx).map(v => `<line x1="${l}" x2="${W}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text x="${l - 8}" y="${py(v) + 4}" text-anchor="end">${nf(v)}</text>`).join('') + Y.map((y, i) => { const P = [y.rTest + y.rUtr, y.rTesto, y.rVikt, y.rHar, y.rKombi, y.rPotens].map(v => v / 1e6), x = l + i * cw + (cw - w) / 2; let acc = 0; const g = P.map((v, j) => { const y1 = py(acc), y0 = py(acc += v), h = Math.max(0, y1 - y0 - (j ? 2 : 0)); return j === (P[5] > 0 ? 5 : 4) ? `<path d="${top4(x, y0, w, h)}" fill="var(--s${j + 1})"/>` : `<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="var(--s${j + 1})"/>`; }).join('');
+      return g + `<text class="v" x="${x + w / 2}" y="${py(acc) - 6}" text-anchor="middle">${mk(y.oms)}</text><text x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${W < 420 ? i + 1 : 'År ' + (i + 1)}</text><rect x="${l + i * cw}" y="0" width="${cw}" height="${H}" fill="transparent" data-tip="År ${i + 1}, ${mk(y.oms)} Mkr&#10;Tester ${nf(P[0], 1)}&#10;Testosteron ${nf(P[1], 1)}&#10;Vikt ${nf(P[2], 1)}&#10;Hår ${nf(P[3], 1)}&#10;Kombination ${nf(P[4], 1)}&#10;Potens ${nf(P[5], 1)}"/>`; }).join(''); }
+  { const s = $('cCash'), W = s.clientWidth, H = 300, b = 28, t = 22, l = 38, D = R.months.map(m => m.cash / 1e6), lo = Math.min(0, ...D) * 1.4, hi = Math.max(1, ...D) * 1.05, py = v => t + (hi - v) / (hi - lo) * (H - b - t), px = i => l + i / 83 * (W - l - 6), li = R.lowMonth - 1;
+    s.innerHTML = ticks(lo, hi).map(v => `<line x1="${l}" x2="${W}" y1="${py(v)}" y2="${py(v)}" stroke="var(${Math.abs(v) < 1e-9 ? '--slate' : '--line'})"/><text x="${l - 8}" y="${py(v) + 4}" text-anchor="end">${nf(v, Math.abs(v) % 1 > .01 ? 1 : 0)}</text>`).join('') + [1, 2, 3, 4, 5, 6, 7].map(y => `<text x="${px(y * 12 - 6.5)}" y="${H - 8}" text-anchor="middle">${W < 420 ? y : 'År ' + y}</text>`).join('') + `<polyline fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" points="${D.map((v, i) => px(i) + ',' + py(v)).join(' ')}"/>` + (li >= 0 ? `<circle cx="${px(li)}" cy="${py(D[li])}" r="5" fill="var(--s1)" stroke="var(--soft)" stroke-width="2"/><text class="v" x="${Math.min(px(li), W - 90)}" y="${py(D[li]) + 22}" text-anchor="middle">${nf(D[li], 1)} månad ${li + 1}</text>` : '') + D.map((v, i) => `<rect x="${px(i) - (W - l) / 168}" y="0" width="${(W - l) / 84}" height="${H - b}" fill="transparent" data-tip="Månad ${i + 1}&#10;Kassa ${nf(v, 1)} Mkr&#10;EBITDA ${nf(R.months[i].ebitda / 1000)} tkr"/>`).join(''); }
+}
+// Tidigare version: behåll det användaren själv ändrat, men låt gamla startvärden ge plats åt den slimmade starten.
+const gammal = o => { if (!o) return null; const F = { lakMin: 6, startkostnad: 500, fteVd: [.25, .5, 1, 1, 1, 1, 1], fteMkt: [.5, 1, 1.5, 2, 2.5, 3, 3], fteTech: [0, .5, 1, 1.5, 2, 2, 2], fteKval: [0, .25, .5, 1, 1.5, 2, 2] }; for (const k in F) if (JSON.stringify(o[k]) === JSON.stringify(F[k])) delete o[k]; if (o.kostTest && o.kostTest !== 340) o.kKnapp = Math.max(5, o.kostTest - 320); return o; };
+const store = () => { try { localStorage.setItem('budget-2', JSON.stringify(A)); } catch (e) {} };
+function change(key, fn, skip) { if (key !== lastKey || key === '*') { hist.push(copy(A)); if (hist.length > 60) hist.shift(); } lastKey = key; fn(); paint(skip); calc(); store(); }
+document.addEventListener('input', e => {
+  const id = e.target.id; if (!id || id === 'sname') return;
+  if (id === 'metod') return change(id, () => A.metod = e.target.value); if (id === 'exitAr') return change(id, () => A.exitAr = +e.target.value);
+  const v = parseFloat(e.target.value), r = id.replace(/-r$/, '');
+  if (SPEC[r]) { if (!Number.isFinite(v) || v < SPEC[r][2]) return; return change(r, () => A[r] = v, id === r ? r : ''); }
+  const m = /^(\w+)-(\d)$/.exec(id); if (m && Array.isArray(A[m[1]]) && Number.isFinite(v) && v >= 0) change(id, () => A[m[1]][+m[2]] = v, id);
+});
+document.addEventListener('focusout', e => { if (e.target.type === 'number') { lastKey = ''; paint(); } });
+$('undo').onclick = () => { if (hist.length) { A = hist.pop(); lastKey = ''; paint(); calc(); store(); } };
+$('scen').onclick = e => { const k = e.target.dataset.s; if (k) change('*', () => A = { ...copy(SCENARIER[k].a), exitAr: A.exitAr }); };
+const tip = $('tip');
+const showTip = e => { const t = e.target.closest?.('[data-tip]'); if (!t) { tip.hidden = true; return; } tip.textContent = t.dataset.tip; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX + 14)) + 'px'; tip.style.top = Math.max(8, e.clientY - h - 12) + 'px'; };
+document.addEventListener('pointermove', showTip); document.addEventListener('pointerdown', showTip); document.addEventListener('scroll', () => tip.hidden = true, { passive: true });
+
+// Sparade scenarier delas med alla som får öppna sidan.
+let col = null, saved = [];
+const showSaved = () => { $('saved').innerHTML = saved.length ? `<div class="scroll"><table><tr><th class="name">Scenario</th><th>Värde</th><th>Kapital</th><th>Omsättning</th><th></th></tr>${saved.map((s, i) => { const r = run(s.a), y = r.years[s.a.exitAr - 1]; return `<tr><td class="name">${esc(s.namn)}</td><td>${nf(y.varde / 1e6)} Mkr år ${s.a.exitAr}</td><td>${mk(r.low)} Mkr</td><td>${mk(y.oms)} Mkr</td><td><button type="button" data-o="${i}">Öppna</button> <button type="button" data-d="${i}">Ta bort</button></td></tr>`; }).join('')}</table></div>` : '<p class="mut">Inga sparade scenarier än.</p>'; };
+$('save').onclick = async () => { const n = $('sname').value.trim(); if (!n) { $('smsg').textContent = 'Skriv ett namn först.'; return; } if (!col) { $('smsg').textContent = 'Det går inte att spara i den här vyn.'; return; }
+  try { await col.doc('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).set({ namn: n, a: copy(A), tid: Date.now() }); $('smsg').textContent = 'Sparat.'; $('sname').value = ''; } catch (e) { $('smsg').textContent = 'Kunde inte spara. Du behöver redigeringsrätt.'; } };
+$('saved').onclick = async e => { const o = e.target.dataset.o, d = e.target.dataset.d; if (o) { change('*', () => A = copy(saved[o].a)); scrollTo(0, 0); } if (d) { if (e.target.textContent !== 'Säker?') { e.target.textContent = 'Säker?'; return; } try { await col.doc(saved[d].id).delete(); } catch (x) { $('smsg').textContent = 'Kunde inte ta bort.'; } } };
+showSaved();
+if (window.claude?.use) {
+  claude.use('db').then(db => { if (!db) return; col = db.collection('scenarier'); col.onSnapshot(q => { saved = q.docs.map(d => ({ id: d.id, namn: String(d.data().namn || 'Namnlöst'), a: clean(d.data().a), tid: +d.data().tid || 0 })).sort((a, b) => a.tid - b.tid); showSaved(); }, () => { $('smsg').textContent = 'Kunde inte läsa sparade scenarier.'; }); }).catch(() => {});
+  claude.use('downloads').then(dl => { if (!dl) return; $('csv').hidden = false; $('csv').onclick = async () => {
+    const q = s => '"' + String(s).replace(/"/g, '""') + '"', tab = t => [...$(t).rows].map(r => [...r.cells].map(c => q(c.textContent.replace(/[\s\u00a0]/g, m => c.cellIndex ? '' : ' ').replace('−', '-'))).join(';')), rows = [...tab('pl'), '', q('Bidrag per område'), ...tab('areaT'), '', ...tab('area')];
+    rows.push('', q('Antaganden')); for (const k in SPEC) rows.push([q(SPEC[k][1] + ' (' + SPEC[k][5] + ')'), String(A[k]).replace('.', ',')].join(';')); for (const [k, l] of [['mkt', 'Annonser tkr/mån'], ...AR]) rows.push([q(l), ...A[k].map(v => String(v).replace('.', ','))].join(';'));
+    try { await dl.save({ filename: 'budget.csv', data: '\ufeff' + rows.join('\r\n') }); } catch (e) {} }; }).catch(() => {});
+}
+const start = d => { let s = d?.A; if (!s) try { s = JSON.parse(localStorage.getItem('budget-2')) || gammal(JSON.parse(localStorage.getItem('recal-budget'))); } catch (e) {} A = clean(s); paint(); calc(); const ro = new ResizeObserver(() => draw()); ro.observe($('cVal')); };
+window.claude?.hot?.snapshot(() => ({ A }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script></body></html>
